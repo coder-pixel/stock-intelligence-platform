@@ -86,6 +86,22 @@ export interface CorporateEvent {
   isSample: true
 }
 
+export interface FundamentalSnapshot {
+  companyId: string
+  periodLabel: string
+  periodEnd: string
+  revenueCrore: number | null
+  revenueGrowthPercent: number | null
+  netProfitCrore: number | null
+  profitMarginPercent: number | null
+  earningsPerShare: number | null
+  priceToEarnings: number | null
+  returnOnEquityPercent: number | null
+  debtToEquity: number | null
+  sourceName: string
+  isSample: true
+}
+
 export interface OverviewData {
   indices: MarketIndex[]
   stocks: Stock[]

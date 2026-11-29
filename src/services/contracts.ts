@@ -1,4 +1,4 @@
-import type { CorporateEvent, IntelligenceItem, MarketIndex, OverviewData, Stock, Watchlist } from "@/types/domain"
+import type { CorporateEvent, FundamentalSnapshot, IntelligenceItem, MarketIndex, OverviewData, Stock, Watchlist } from "@/types/domain"
 
 export interface MarketLensDataProvider {
   getOverview(): Promise<OverviewData>
@@ -8,5 +8,6 @@ export interface MarketLensDataProvider {
   getIntelligenceItems(): Promise<IntelligenceItem[]>
   getCompanyIntelligence(companyId: string): Promise<IntelligenceItem[]>
   getCorporateEvents(): Promise<CorporateEvent[]>
+  getFundamentalSnapshots(): Promise<FundamentalSnapshot[]>
   getDefaultWatchlists(): Watchlist[]
 }

@@ -1,4 +1,5 @@
 import { mockEvents } from "@/data/mock/events"
+import { mockFundamentalSnapshots } from "@/data/mock/fundamentals"
 import { mockIntelligence } from "@/data/mock/intelligence"
 import { mockMarketIndices, mockStocks } from "@/data/mock/market-data"
 import { mockWatchlists } from "@/data/mock/watchlists"
@@ -45,6 +46,9 @@ export const mockDataProvider: MarketLensDataProvider = {
   },
   async getCorporateEvents() {
     return mockEvents
+  },
+  async getFundamentalSnapshots() {
+    return mockFundamentalSnapshots
   },
   getDefaultWatchlists() {
     return mockWatchlists.map((watchlist) => ({ ...watchlist, stockIds: [...watchlist.stockIds] }))
