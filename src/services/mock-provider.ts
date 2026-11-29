@@ -5,11 +5,8 @@ import { mockMarketIndices, mockStocks } from "@/data/mock/market-data"
 import { mockWatchlists } from "@/data/mock/watchlists"
 import type { MarketLensDataProvider } from "@/services/contracts"
 
-function prioritizePrimarySources<T extends { sourceType: "official" | "media"; publishedAt: string }>(items: T[]) {
-  return [...items].sort((left, right) => {
-    if (left.sourceType !== right.sourceType) return left.sourceType === "official" ? -1 : 1
-    return Date.parse(right.publishedAt) - Date.parse(left.publishedAt)
-  })
+function sortByPublicationDate<T extends { publishedAt: string }>(items: T[]) {
+  return [...items].sort((left, right) => Date.parse(right.publishedAt) - Date.parse(left.publishedAt))
 }
 
 export const mockDataProvider: MarketLensDataProvider = {
@@ -39,10 +36,10 @@ export const mockDataProvider: MarketLensDataProvider = {
     return mockMarketIndices
   },
   async getIntelligenceItems() {
-    return prioritizePrimarySources(mockIntelligence)
+    return sortByPublicationDate(mockIntelligence)
   },
   async getCompanyIntelligence(companyId) {
-    return prioritizePrimarySources(mockIntelligence.filter((item) => item.companyIds.includes(companyId)))
+    return sortByPublicationDate(mockIntelligence.filter((item) => item.companyIds.includes(companyId)))
   },
   async getCorporateEvents() {
     return mockEvents
