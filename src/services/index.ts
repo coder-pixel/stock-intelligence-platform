@@ -1,0 +1,13 @@
+import { mockDataProvider } from "@/services/mock-provider"
+
+const provider = mockDataProvider
+
+export const getOverviewData = () => provider.getOverview()
+export const getStocks = () => provider.getStocks()
+export const getStockByIdentifier = (identifier: string) => provider.getStockByIdentifier(identifier)
+export const getMarketIndices = () => provider.getMarketIndices()
+export const getIntelligenceItems = () => provider.getIntelligenceItems()
+export const getCompanyIntelligence = (companyId: string) => provider.getCompanyIntelligence(companyId)
+export const getCorporateEvents = () => provider.getCorporateEvents()
+export const getDefaultWatchlists = () => provider.getDefaultWatchlists()
+export { filterStockRecords, matchesStockQuery } from "@/services/search"
