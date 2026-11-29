@@ -9,6 +9,9 @@ export type IntelligenceCategory =
   | "Contracts"
   | "Industry news"
   | "Operations"
+  | "Litigation"
+  | "Supply chain"
+  | "Macroeconomic"
 export type RelationshipTag =
   | "Direct"
   | "Regulatory"
@@ -68,10 +71,14 @@ export interface IntelligenceItem {
   summary: string
   category: IntelligenceCategory
   relationship: RelationshipTag
+  relationships?: RelationshipTag[]
   importance: Importance
   sourceName: string
   sourceType: SourceType
+  additionalSources?: { name: string; type: SourceType; url: string }[]
   publishedAt: string
+  eventDate?: string
+  tags?: string[]
   originalUrl: string | null
   isSample: true
 }

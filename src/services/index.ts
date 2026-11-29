@@ -11,4 +11,6 @@ export const getCompanyIntelligence = (companyId: string) => provider.getCompany
 export const getCorporateEvents = () => provider.getCorporateEvents()
 export const getFundamentalSnapshots = () => provider.getFundamentalSnapshots()
 export const getDefaultWatchlists = () => provider.getDefaultWatchlists()
+export { filterIntelligenceItems, defaultIntelligenceFilters } from "@/services/intelligence"
+export type { IntelligenceFilters } from "@/services/intelligence"
 export { filterStockRecords, matchesStockQuery } from "@/services/search"
